@@ -45,4 +45,11 @@ jobs:
         run: |
           git pull origin main --rebase
           git push origin main
+
+      - name: Save CSV as Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: daily-report-csv
+          path: output.csv
+          retention-days: 5
       
